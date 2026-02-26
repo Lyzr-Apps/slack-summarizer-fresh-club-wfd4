@@ -1,0 +1,34 @@
+{
+  "agent_name": "Slack Channel Agent",
+  "agent_id": "69a0975d488a186a311cc2db",
+  "description": "Fetches and lists all Slack workspace channels for the user to browse and select",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "channels": [
+      {
+        "id": "string",
+        "name": "string",
+        "is_private": "boolean",
+        "num_members": "number",
+        "purpose": "string",
+        "topic": "string"
+      }
+    ],
+    "total_count": "number"
+  },
+  "example_response": {
+    "channels": [
+      {
+        "id": "C01ABC123",
+        "name": "general",
+        "is_private": false,
+        "num_members": 25,
+        "purpose": "General discussion",
+        "topic": "Team updates"
+      }
+    ],
+    "total_count": 1
+  }
+}

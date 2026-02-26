@@ -1,0 +1,46 @@
+{
+  "agent_name": "Conversation Summarizer Agent",
+  "agent_id": "69a09745ac231956dceb6a51",
+  "description": "Analyzes fetched channel messages and extracts key decisions, action items, and important highlights into a structured summary",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "key_decisions": [
+      {
+        "decision": "string",
+        "context": "string",
+        "decided_by": "string"
+      }
+    ],
+    "action_items": [
+      {
+        "task": "string",
+        "assignee": "string",
+        "priority": "string",
+        "status": "string"
+      }
+    ],
+    "highlights": ["string"],
+    "overall_summary": "string"
+  },
+  "example_response": {
+    "key_decisions": [
+      {
+        "decision": "Adopted new CI/CD pipeline",
+        "context": "Discussion about deployment bottlenecks",
+        "decided_by": "jane.smith"
+      }
+    ],
+    "action_items": [
+      {
+        "task": "Set up GitHub Actions workflow",
+        "assignee": "john.doe",
+        "priority": "high",
+        "status": "pending"
+      }
+    ],
+    "highlights": ["New team member onboarding next week"],
+    "overall_summary": "The team discussed deployment improvements and onboarding plans."
+  }
+}

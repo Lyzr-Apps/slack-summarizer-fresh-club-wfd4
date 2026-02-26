@@ -1,0 +1,85 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "slack_channel_agent",
+      "type": "Agent",
+      "label": "Slack Channel Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a0975d488a186a311cc2db",
+      "agent_type": "independent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "tools": ["SLACK_LIST_ALL_CHANNELS"]
+    },
+    {
+      "id": "summary_coordinator",
+      "type": "Agent",
+      "label": "Summary Coordinator (Manager)",
+      "nodeCategory": "agent",
+      "agent_id": "69a09772488a186a311cc2df",
+      "agent_type": "manager",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "managed_agents": [
+        "69a0975f488a186a311cc2dd",
+        "69a09745ac231956dceb6a51"
+      ]
+    },
+    {
+      "id": "slack_conversation_agent",
+      "type": "Agent",
+      "label": "Slack Conversation Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a0975f488a186a311cc2dd",
+      "agent_type": "sub-agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "tools": ["SLACK_FETCH_CONVERSATION_HISTORY"]
+    },
+    {
+      "id": "conversation_summarizer_agent",
+      "type": "Agent",
+      "label": "Conversation Summarizer Agent",
+      "nodeCategory": "agent",
+      "agent_id": "69a09745ac231956dceb6a51",
+      "agent_type": "sub-agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "tools": []
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Summary Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "slack_channel_agent"
+    },
+    {
+      "source": "slack_channel_agent",
+      "target": "summary_coordinator"
+    },
+    {
+      "source": "summary_coordinator",
+      "target": "slack_conversation_agent"
+    },
+    {
+      "source": "summary_coordinator",
+      "target": "conversation_summarizer_agent"
+    },
+    {
+      "source": "summary_coordinator",
+      "target": "output_node"
+    }
+  ]
+}

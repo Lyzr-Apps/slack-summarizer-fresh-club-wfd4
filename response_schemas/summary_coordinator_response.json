@@ -1,0 +1,56 @@
+{
+  "agent_name": "Summary Coordinator",
+  "agent_id": "69a09772488a186a311cc2df",
+  "description": "Coordinates the conversation fetch and summarization workflow, aggregates results into a structured summary of decisions and action items",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "channel_name": "string",
+    "summary_date": "string",
+    "key_decisions": [
+      {
+        "decision": "string",
+        "context": "string",
+        "decided_by": "string"
+      }
+    ],
+    "action_items": [
+      {
+        "task": "string",
+        "assignee": "string",
+        "priority": "string",
+        "status": "string"
+      }
+    ],
+    "highlights": [
+      "string"
+    ],
+    "message_count": "number",
+    "time_range": "string"
+  },
+  "example_response": {
+    "channel_name": "sample string",
+    "summary_date": "sample string",
+    "key_decisions": [
+      {
+        "decision": "sample string",
+        "context": "sample string",
+        "decided_by": "sample string"
+      }
+    ],
+    "action_items": [
+      {
+        "task": "sample string",
+        "assignee": "sample string",
+        "priority": "sample string",
+        "status": "sample string"
+      }
+    ],
+    "highlights": [
+      "sample string"
+    ],
+    "message_count": 0,
+    "time_range": "sample string"
+  }
+}

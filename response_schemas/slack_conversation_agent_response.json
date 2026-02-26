@@ -1,0 +1,30 @@
+{
+  "agent_name": "Slack Conversation Agent",
+  "agent_id": "69a0975f488a186a311cc2dd",
+  "description": "Fetches conversation history from the selected Slack channel",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "messages": [
+      {
+        "user": "string",
+        "text": "string",
+        "timestamp": "string"
+      }
+    ],
+    "channel_id": "string",
+    "message_count": "number"
+  },
+  "example_response": {
+    "messages": [
+      {
+        "user": "john.doe",
+        "text": "Let's finalize the Q1 roadmap by Friday",
+        "timestamp": "2024-01-15T10:30:00Z"
+      }
+    ],
+    "channel_id": "C01ABC123",
+    "message_count": 1
+  }
+}

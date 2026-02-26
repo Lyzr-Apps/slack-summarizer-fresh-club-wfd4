@@ -1,0 +1,73 @@
+{
+  "agents": {
+    "slack_channel_agent": {
+      "agent_id": "69a0975d488a186a311cc2db",
+      "name": "Slack Channel Agent",
+      "type": "independent",
+      "description": "Fetches and lists all Slack workspace channels for the user to browse and select",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["SLACK_LIST_ALL_CHANNELS"],
+      "tool_source": "composio",
+      "response_schema_file": "response_schemas/slack_channel_agent_response.json"
+    },
+    "summary_coordinator": {
+      "agent_id": "69a09772488a186a311cc2df",
+      "name": "Summary Coordinator",
+      "type": "manager",
+      "description": "Coordinates the conversation fetch and summarization workflow, aggregates results into a structured summary of decisions and action items",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "managed_agents": [
+        {
+          "agent_id": "69a0975f488a186a311cc2dd",
+          "name": "Slack Conversation Agent"
+        },
+        {
+          "agent_id": "69a09745ac231956dceb6a51",
+          "name": "Conversation Summarizer Agent"
+        }
+      ],
+      "response_schema_file": "response_schemas/summary_coordinator_response.json"
+    },
+    "slack_conversation_agent": {
+      "agent_id": "69a0975f488a186a311cc2dd",
+      "name": "Slack Conversation Agent",
+      "type": "sub-agent",
+      "description": "Fetches conversation history from the selected Slack channel",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["SLACK_FETCH_CONVERSATION_HISTORY"],
+      "tool_source": "composio",
+      "parent_manager": "69a09772488a186a311cc2df",
+      "response_schema_file": "response_schemas/slack_conversation_agent_response.json"
+    },
+    "conversation_summarizer_agent": {
+      "agent_id": "69a09745ac231956dceb6a51",
+      "name": "Conversation Summarizer Agent",
+      "type": "sub-agent",
+      "description": "Analyzes fetched channel messages and extracts key decisions, action items, and important highlights into a structured summary",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.4,
+      "top_p": 0.95,
+      "tools": [],
+      "parent_manager": "69a09772488a186a311cc2df",
+      "response_schema_file": "response_schemas/conversation_summarizer_agent_response.json"
+    }
+  },
+  "integrations": {
+    "slack": {
+      "tool_source": "composio",
+      "actions": ["SLACK_LIST_ALL_CHANNELS", "SLACK_FETCH_CONVERSATION_HISTORY"],
+      "used_by": ["69a0975d488a186a311cc2db", "69a0975f488a186a311cc2dd"]
+    }
+  }
+}
